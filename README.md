@@ -103,7 +103,7 @@ Requires **Python 3.11 or 3.12** (3.10 works after `pip install tomli`), Git, an
 **1. Install**
 
 ```bash
-git clone https://github.com/kalrich/CPSC-513.git mmdb && cd mmdb
+git clone https://github.com/kalrich/mmdb-sightline.git && cd mmdb-sightline
 python3 -m venv .venv
 source .venv/bin/activate              # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
