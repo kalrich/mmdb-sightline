@@ -1,6 +1,6 @@
 # mmdb: A Multimodal Database Engine for Images and Audio
 
-Kalin · CPSC 513 Database Systems Implementation · October 2026
+Kalin Richardson and Vanessa Sullivan · CPSC-513 Database Systems Implementation · December 2026
 
 mmdb stores 36,504 images and audio clips with their metadata and 45,671 embeddings, and answers metadata, similarity and hybrid queries through a cost-based planner. Its own hash index answers a point lookup in 2 page reads instead of a 2,989-page scan. HNSW search stays near 1 ms at 400,000 vectors, where exact search takes 39 ms. For hybrid queries, filter-first wins below about 5% selectivity and vector-first above about 14%, and the planner picked the faster strategy for 7 of 8 filters.
 
