@@ -9,8 +9,10 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# report build intermediate
+# report build files: kept locally, submitted separately
 report/report.html
+report/report.pdf
+report/build_pdf.py
 
 # viewer preview snapshots
 .preview/

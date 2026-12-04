@@ -8,7 +8,7 @@ mmdb stores 36,504 images and audio clips with their metadata and 45,671 embeddi
 
 Applications that collect images and audio need two kinds of question answered together: structured ones ("frames from the drone camera taken after January 1") and similarity ones ("sounds like this clip"). A relational system answers the first well and the second not at all. A vector index answers the second but cannot use a selective predicate to avoid work. This project builds a small database engine that does both and, more importantly, measures where each physical design choice pays off.
 
-**System overview.** mmdb manages 17,252 images and 19,252 audio clips drawn from two public datasets. Each object has a catalog record (identifier, media type, location, size, capture time, at least three further attributes) and one or more embeddings. A small textual language (`FIND … WHERE … SIMILAR TO … LIMIT k`, `GET id`) is parsed, planned against catalog statistics with a calibrated cost model, and executed by one of seven physical strategies.
+**System overview.** mmdb manages 17,252 images and 19,252 audio clips drawn from two public datasets, Scene Classification: Images and Audio [1] and ESC-50 [2]. Each object has a catalog record (identifier, media type, location, size, capture time, at least three further attributes) and one or more embeddings. A small textual language (`FIND … WHERE … SIMILAR TO … LIMIT k`, `GET id`) is parsed, planned against catalog statistics with a calibrated cost model, and executed by one of seven physical strategies.
 
 **Design goals.**
 
@@ -21,7 +21,7 @@ Applications that collect images and audio need two kinds of question answered t
 
 - A page-based storage layer: slotted heap file, LRU buffer pool with I/O counters, inline storage for small payloads, external references for large ones.
 - A disk-resident B+ tree (range predicates) and a static hash index that doubles as an inverted tag index, both verified against brute force.
-- Exact vector search plus FAISS HNSW and IVF-Flat integrated with the catalog, deletes and segment-level audio search.
+- Exact vector search plus FAISS [4] HNSW [3] and IVF-Flat [5] integrated with the catalog, deletes and segment-level audio search.
 - A cost-based planner with per-media-type statistics that chooses among full scan, index lookup, index intersection, exact scan, ANN, and the two hybrid strategies filter-first and vector-first.
 - An evaluation of four questions: index vs scan across selectivity, exact vs approximate retrieval as N grows to 400,000, whole-clip vs segment indexing, and filter-first vs vector-first for hybrid queries.
 
@@ -56,7 +56,7 @@ The catalog holds 36,504 records in 2,989 pages (24.5 MB), about 17 attributes p
 
 ### 2.3 Embedding representation and granularity
 
-Images use a 256-d handcrafted vector: a 128-bin HSV colour histogram plus a 4×4-grid × 8-orientation gradient histogram, square-rooted. It needs no model download (~5 ms per image). CLIP (512-d) is a configuration switch. Audio uses the scene dataset's own 104-d layout (8 overlapping 0.25 s windows × 13 MFCCs), which we reproduce for ESC-50 so both sources share one collection, z-scored per source.
+Images use a 256-d handcrafted vector: a 128-bin HSV colour histogram plus a 4×4-grid × 8-orientation gradient histogram, square-rooted. It needs no model download (~5 ms per image). CLIP (512-d) is a configuration switch. Audio uses the scene dataset's own 104-d layout (8 overlapping 0.25 s windows × 13 MFCCs), which we reproduce for ESC-50 with librosa [8] so both sources share one collection, z-scored per source.
 
 For audio granularity, each scene clip is already one second. Each 5-second ESC-50 clip is **one catalog object with one global vector** (the mean of its segments) **plus one vector per non-silent second** in a separate `audio_seg` collection, which is 9,167 segment vectors in all. During testing we found that 9% of ESC-50 seconds are digital silence, all with an identical vector, so a dog-bark query returned silent seconds of unrelated clips. Silent segments (RMS < 10⁻⁴) are therefore dropped at ingest. Section 5.3 measures what segments cost and buy.
 
@@ -66,7 +66,7 @@ For audio granularity, each scene clip is already one second. Each 5-second ESC-
 
 Both structures are our own code. Each lives in its own file of 8 KB pages behind its own buffer pool, so an index probe and a catalog scan are measured in the same units.
 
-**B+ tree** (`capture_time`, `duration`): range predicates need ordered access, which a hash index cannot give.
+**B+ tree** [6] (`capture_time`, `duration`): range predicates need ordered access, which a hash index cannot give.
 
 - **Node layout:** one node = one page. A leaf holds up to 584 entries of (int64 key, RID); an internal node holds up to 454 separators.
 - **Keys:** encoded to int64, with time as Unix seconds and floats ×1000.
@@ -138,7 +138,7 @@ hint      := SCAN | INDEX | EXACT | HNSW | IVF | FILTER_FIRST | VECTOR_FIRST
 
 Statistics are per media type because `camera` exists only on images; a whole-catalog estimate would be off by about 2×. Selectivities of ANDed predicates are multiplied (the independence assumption).
 
-**Cost model.** Each alternative is costed as estimated rows × per-operation constants, calibrated from our own benchmarks:
+**Cost model.** As in System R's access-path selection [7], each alternative is costed as estimated rows × per-operation constants, calibrated from our own benchmarks:
 
 | Constant | Value |
 |---|---|
@@ -331,11 +331,11 @@ The central result is that no single access path wins. The right one depends on 
 
 ## References
 
-1. J. J. Bird, D. R. Faria, C. Premebida, A. Ekárt, G. Vogiatzis. "Look and Listen: A Multi-Modal Late Fusion Approach to Scene Classification for Autonomous Machines." 2020. Dataset: [Scene Classification: Images and Audio](https://github.com/jordan-bird/Scene-Classification-Images-and-Audio).
-2. K. J. Piczak. "ESC: Dataset for Environmental Sound Classification." ACM Multimedia 2015. Dataset: [ESC-50](https://github.com/karolpiczak/ESC-50).
-3. Y. A. Malkov, D. A. Yashunin. "Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs." IEEE TPAMI 42(4), 2020.
-4. J. Johnson, M. Douze, H. Jégou. "Billion-Scale Similarity Search with GPUs." IEEE Transactions on Big Data 7(3), 2021. Library: [FAISS](https://github.com/facebookresearch/faiss).
-5. H. Jégou, M. Douze, C. Schmid. "Product Quantization for Nearest Neighbor Search." IEEE TPAMI 33(1), 2011 (inverted-file indexing).
-6. D. Comer. "The Ubiquitous B-Tree." ACM Computing Surveys 11(2), 1979.
-7. P. G. Selinger et al. "Access Path Selection in a Relational Database Management System." SIGMOD 1979.
-8. B. McFee et al. "librosa: Audio and Music Signal Analysis in Python." SciPy 2015.
+1. J. J. Bird, D. R. Faria, C. Premebida, A. Ekárt, G. Vogiatzis. "Look and Listen: A Multi-modality Late Fusion Approach to Scene Classification for Autonomous Machines." *IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)*, 2020, pp. 10380–10385. doi:10.1109/IROS45743.2020.9341557. Dataset: [Scene Classification: Images and Audio](https://github.com/jordan-bird/Scene-Classification-Images-and-Audio).
+2. K. J. Piczak. "ESC: Dataset for Environmental Sound Classification." *Proceedings of the 23rd ACM International Conference on Multimedia*, 2015, pp. 1015–1018. doi:10.1145/2733373.2806390. Dataset: [ESC-50](https://github.com/karolpiczak/ESC-50).
+3. Y. A. Malkov, D. A. Yashunin. "Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs." *IEEE Transactions on Pattern Analysis and Machine Intelligence* 42(4), 2020, pp. 824–836. doi:10.1109/TPAMI.2018.2889473.
+4. J. Johnson, M. Douze, H. Jégou. "Billion-Scale Similarity Search with GPUs." *IEEE Transactions on Big Data* 7(3), 2021, pp. 535–547. doi:10.1109/TBDATA.2019.2921572. Library: [FAISS](https://github.com/facebookresearch/faiss).
+5. H. Jégou, M. Douze, C. Schmid. "Product Quantization for Nearest Neighbor Search." *IEEE Transactions on Pattern Analysis and Machine Intelligence* 33(1), 2011, pp. 117–128. doi:10.1109/TPAMI.2010.57.
+6. D. Comer. "The Ubiquitous B-Tree." *ACM Computing Surveys* 11(2), 1979, pp. 121–137. doi:10.1145/356770.356776.
+7. P. G. Selinger, M. M. Astrahan, D. D. Chamberlin, R. A. Lorie, T. G. Price. "Access Path Selection in a Relational Database Management System." *Proceedings of the 1979 ACM SIGMOD International Conference on Management of Data*, 1979, pp. 23–34.
+8. B. McFee, C. Raffel, D. Liang, D. P. W. Ellis, M. McVicar, E. Battenberg, O. Nieto. "librosa: Audio and Music Signal Analysis in Python." *Proceedings of the 14th Python in Science Conference (SciPy 2015)*, pp. 18–24. doi:10.25080/Majora-7b98e3ed-003.

@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="report/report.pdf"><b>Report (PDF)</b></a> ·
+  <a href="report/report.md"><b>Report</b></a> ·
   <a href="docs/OVERVIEW.md"><b>Overview</b></a> ·
   <a href="DESIGN_NOTES.md"><b>Design notes</b></a> ·
   <a href="results/summary.md"><b>Results</b></a>
@@ -85,7 +85,7 @@ python -m mmdb.web          # opens http://localhost:8513
   <img src="results/figures/fig4_hybrid.png" alt="Hybrid query latency against filter selectivity: filter-first wins for selective filters, vector-first for broad ones" width="88%">
 </p>
 
-The full analysis is in the [report](report/report.pdf) and [`DESIGN_NOTES.md`](DESIGN_NOTES.md); all tables are in [`results/summary.md`](results/summary.md).
+The full analysis is in the [report](report/report.md) and [`DESIGN_NOTES.md`](DESIGN_NOTES.md); all tables are in [`results/summary.md`](results/summary.md).
 
 ## Datasets
 
@@ -209,7 +209,6 @@ python scripts/check_numbers.py        # re-derive every reported number (~1 min
 | `bench_samevideo.py` | `results/samevideo_bench.*` | Similarity quality and HNSW recall with and without the query's own video |
 | `make_charts.py` | `results/figures/`, `results/summary.md` | Report figures and the results tables |
 
-The report PDF is built from `report/report.md` with `python report/build_pdf.py` (needs `pip install markdown playwright && playwright install chromium`).
 
 <details>
 <summary><b>Configuration</b></summary>
@@ -256,7 +255,7 @@ mmdb/web.py          Sightline
 scripts/             ingest, build, benchmarks, charts, number audit
 tests/               unit tests (83)
 results/             benchmark output, figures, summary tables
-report/              report.pdf, its source report.md, and the PDF builder
+report/              the technical report (report.md)
 docs/                OVERVIEW.md and README images
 config.toml          configuration
 demo.mmql            representative queries
@@ -268,6 +267,6 @@ DESIGN_NOTES.md      every design decision: choice, alternative, tradeoff, measu
 ## Credits
 
 CPSC 513 final project, Chapman University, Fall 2026.
-Datasets: Bird et al., "Look and Listen: A Multi-modality Late Fusion Approach to Scene Classification for Autonomous Machines" (IROS 2020); Piczak, "ESC: Dataset for Environmental Sound Classification" (ACM Multimedia 2015). Full references are in the [report](report/report.pdf).
+Datasets: Bird et al., "Look and Listen: A Multi-modality Late Fusion Approach to Scene Classification for Autonomous Machines" (IROS 2020); Piczak, "ESC: Dataset for Environmental Sound Classification" (ACM Multimedia 2015). Full references are in the [report](report/report.md#references).
 Approximate nearest-neighbour structures from [FAISS](https://github.com/facebookresearch/faiss).
 AI coding tools were used during development, as the course policy permits; the design decisions and their justification are documented in `DESIGN_NOTES.md` and the report.

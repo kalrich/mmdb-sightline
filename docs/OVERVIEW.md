@@ -15,7 +15,7 @@ The CPSC 513 final project asks for a small database engine for multimodal data.
 | Working implementation | `mmdb/` (engine), `scripts/` (ingest, build, benchmarks); 83 unit tests in `tests/`, and `scripts/check_numbers.py` re-derives every reported number (62 of 62 checks pass) |
 | Build/run instructions, dependencies, sample configuration | `README.md`, `requirements.txt`, `config.toml` |
 | README with representative queries | `README.md`, `demo.mmql` |
-| 6–8 page PDF report | `report/report.pdf` (8 pages); source text in `report/report.md` |
+| 6–8 page report | `report/report.md` (8 pages as a two-column PDF, submitted separately) |
 | Benchmark results and figures | `results/` |
 
 ## 2. The big picture
@@ -155,5 +155,5 @@ From `results/summary.md`. The full tables are in the report and `DESIGN_NOTES.m
 
 - [`README.md`](../README.md): setup, commands, query syntax
 - [`DESIGN_NOTES.md`](../DESIGN_NOTES.md): every decision with the alternative considered, the tradeoff and the measurement (28 sections)
-- [`report/report.pdf`](../report/report.pdf): the technical report (source: [`report/report.md`](../report/report.md))
+- [`report/report.md`](../report/report.md): the technical report
 - [`results/summary.md`](../results/summary.md): the spec's results table and the workload table
