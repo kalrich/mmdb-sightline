@@ -1,6 +1,6 @@
 # mmdb: a multimodal database engine for images and audio
 
-mmdb is a CPSC 513 (Database Systems Implementation) final project: a small database engine that stores, indexes and queries **images and audio**. It answers structured metadata queries, exact and approximate similarity search, and hybrid queries that combine the two. A cost-based planner decides how each query runs, and every access path reports what it cost in pages read and vectors compared.
+mmdb is a CPSC 513 (Database Systems Implementation) final project: a small database engine that stores, indexes and queries **images and audio**. It answers structured metadata queries, exact and approximate similarity search, and hybrid queries that combine the two. A cost-based planner decides how each query runs, and every access path reports what it cost in pages read and vectors compared. **Sightline**, the project's visual query explorer, runs queries in the browser and shows the results alongside how the engine found them: the plan, the pages it read, and the strategies it rejected.
 
 ```sql
 db> FIND IMAGE WHERE camera = 'drone' SIMILAR TO 8243 LIMIT 12
@@ -74,7 +74,7 @@ python -m pytest -q                    # should report 83 passed
 
 ## 3. Query it
 
-### Sightline, the visual viewer
+### Sightline: visual query explorer for the mmdb engine
 
 ```bash
 python -m mmdb.web                     # opens http://localhost:8513 on the beach similarity example
