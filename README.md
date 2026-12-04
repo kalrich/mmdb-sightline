@@ -7,7 +7,7 @@ db> FIND IMAGE WHERE camera = 'drone' SIMILAR TO 8243 LIMIT 12
 -- planner: vector-first (HNSW), ~5.7 ms estimated vs ~20 ms for filter-first; 1 round, 12 Venice drone frames
 ```
 
-**New to the project? Start with [`docs/OVERVIEW.md`](docs/OVERVIEW.md).** It explains how everything fits together, what to expect when you run it, and what's left to do.
+**For a guided tour, see [`docs/OVERVIEW.md`](docs/OVERVIEW.md).** It explains how everything fits together and what you see when you run it.
 
 ## What's inside
 
@@ -169,16 +169,15 @@ python scripts/check_numbers.py        # checks every displayed and documented n
 
 All timings are single-threaded. The committed results came from a 2-core cloud VM, so your milliseconds will differ. Page counts, recall and vectors compared will match.
 
-## 5. Report and demo
+## 5. Report
 
 - `report/report.pdf` is the 8-page report. Its text is in `report/report.md`.
-- To rebuild the PDF, for example to put the team's names on it:
+- To rebuild the PDF after editing `report/report.md`:
   ```bash
   pip install markdown playwright && playwright install chromium     # once
   python report/build_pdf.py --author "Name One, Name Two"
   ```
-- `DEMO_SCRIPT.md` has step-by-step directions for the 8–12 minute demo video: setup, recording, what to click and what to say. `demo.mmql` holds its queries.
-- **Demo video:** _add the link here once it's uploaded._
+- `demo.mmql` holds the representative queries, in the order of the demo video.
 
 ## 6. Configuration
 
@@ -207,9 +206,8 @@ When you change something, see the "When to rebuild what" table in [`docs/OVERVI
 
 ```
 README.md                 this file
-docs/OVERVIEW.md          how it all works, what to expect, what's left
+docs/OVERVIEW.md          how it all works and what to expect when you run it
 DESIGN_NOTES.md           every design decision: choice, alternative, tradeoff, measurement
-DEMO_SCRIPT.md            outline for the demo video
 demo.mmql                 representative queries, in demo order
 config.toml               configuration (paths, indexes, ANN parameters, planner constants)
 requirements.txt          Python dependencies

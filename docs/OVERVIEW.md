@@ -1,6 +1,6 @@
-# Project overview: how mmdb works and what to expect
+# Project overview: how mmdb works
 
-This is the guide for anyone joining the project. It explains what we built, how a query travels through the code, what you should see when you run it, and what is still left to do. For the reasoning behind each design decision, see [`DESIGN_NOTES.md`](../DESIGN_NOTES.md). For setup commands, see the [README](../README.md).
+This document explains what we built, how a query travels through the code, and what you see when you run it. For the reasoning behind each design decision, see [`DESIGN_NOTES.md`](../DESIGN_NOTES.md). For setup commands, see the [README](../README.md).
 
 ## 1. What this project is
 
@@ -10,13 +10,13 @@ The CPSC 513 final project asks for a small database engine for multimodal data.
 - **Interfaces:** a query language (`FIND … WHERE … SIMILAR TO … LIMIT k`, `GET id`), a `db>` shell, and **Sightline**, a browser viewer.
 - **Evaluation:** benchmarks for every comparison the spec asks for, the figures made from them, and a report.
 
-| Spec deliverable | Where it is | Status |
-|---|---|---|
-| Working implementation | `mmdb/`, `scripts/` | Done, 83 tests passing; `scripts/check_numbers.py` passes 62 of 62 |
-| Build/run instructions, dependencies, sample config | `README.md`, `requirements.txt`, `config.toml` | Done |
-| README with representative queries | `README.md`, `demo.mmql` | Done |
-| 6–8 page PDF report | `report/report.md` → `report/report.pdf` (8 pages) | Draft done; see §9 |
-| Demo video (8–12 min) | `DEMO_SCRIPT.md` has the outline | **Not recorded yet** |
+| Spec deliverable | Where it is |
+|---|---|
+| Working implementation | `mmdb/` (engine), `scripts/` (ingest, build, benchmarks); 83 unit tests in `tests/`, and `scripts/check_numbers.py` re-derives every reported number (62 of 62 checks pass) |
+| Build/run instructions, dependencies, sample configuration | `README.md`, `requirements.txt`, `config.toml` |
+| README with representative queries | `README.md`, `demo.mmql` |
+| 6–8 page PDF report | `report/report.pdf` (8 pages); source text in `report/report.md` |
+| Benchmark results and figures | `results/` |
 
 ## 2. The big picture
 
@@ -113,13 +113,13 @@ The other strategies follow the same path:
 | `python -m pytest -q` | 83 passed |
 | `python -m mmdb.web` | Opens Sightline at `http://localhost:8513`, on the beach similarity example. The filter sidebar on the right lists every scene, sound, camera, video and tag value you can filter on |
 
-**Gotchas:**
+**Notes:**
 
 - **The datasets are not in this repo.** Clone them into `data/` (README step 1). `db/` is built locally and is not in git either.
 - **Keep the virtual environment active.** A `No module named …` error almost always means it isn't. Run `source .venv/bin/activate`.
 - **Scene audio has no recordings.** The dataset only ships 104 numbers per second. Sightline's **Play** button rebuilds an approximate sound from those numbers (inverse MFCC, `mmdb/embed/sonify.py`): it carries the overall tone, not voices or pitch. ESC-50 clips play their real recordings.
 - **"Pages read" vs page requests.** Sightline and the shell show distinct pages read. Fetching 4,160 records that sit on 350 pages is 4,160 requests but 350 pages. The benchmarks report cold-cache disk reads, which equal distinct pages, so the report's page counts are already in these units.
-- **Disk reads can exceed pages read.** The `object_id` index has 84 pages but a 64-page buffer pool. Vector-first does hundreds of random id lookups, so the pool evicts pages it needs again (166 disk reads for 84 pages). It's a real buffer-sizing effect worth mentioning in the demo; raising `buffer_pages` for indexes would remove it but means rerunning the benchmarks.
+- **Disk reads can exceed pages read.** The `object_id` index has 84 pages but a 64-page buffer pool. Vector-first does hundreds of random id lookups, so the pool evicts pages it needs again (166 disk reads for 84 pages). Report §5.5 measures it: at 96 pages or more every page is read once. The published timings use the default 64-page pool.
 - **Scene frames and their audio are interleaved in the catalog.** Ingest wrote frame *i*, then audio *i*, video by video; ESC-50 clips fill the last pages (from page 2,875). The page-access map shows this.
 - **Comparing scene audio with ESC-50 audio gives poor results.** The two sources were normalised separately. This is a documented limitation, not a bug.
 - **The first query that uses a WAV file takes about 1 second** while librosa loads. Later ones are fast.
@@ -148,20 +148,12 @@ From `results/summary.md`. The full tables are in the report and `DESIGN_NOTES.m
 | As the collection grows to 400k vectors | Exact grows linearly to 39 ms; HNSW stays at about 1 ms (37× faster) but takes 133 s to build, against 7 s for IVF |
 | Whole clips vs 1-second segments | Segments cost 4.6× the storage with no precision gain on ESC-50; they only tell you *which* second matched |
 | Hybrid: filter-first or vector-first? | Filter-first below about 5% selectivity, vector-first above about 14%; the planner picked the faster one 7 times out of 8 |
+| Index buffer pool size | At 64 pages the 84-page `object_id` index is re-read (about 423 disk reads per vector-first query); at 96+ pages each page is read once |
+| Near-duplicate frames | 94% of an image's top 10 come from its own video; excluding it, same-scene precision is 0.37 (chance 0.16) |
 
-## 9. What's left
-
-- [ ] **Record the demo video** (8–12 minutes) using `DEMO_SCRIPT.md`. Sightline's page map and selectivity chart make the index and hybrid comparisons easy to show.
-- [ ] Before submitting, run `python scripts/check_numbers.py` once more; it should report every check passing.
-- [ ] **Put everyone's full names on the report:** `python report/build_pdf.py --author "Name One, Name Two"`.
-- [ ] **Check the references** in `report/report.md`. They were written from memory; confirm the venue and year for Bird et al. in particular.
-- [ ] **Review `DESIGN_NOTES.md` together.** Spec §14 says each of us must be able to explain and defend the design choices.
-- [ ] Optional: switch to CLIP image embeddings and rerun the evaluation for more meaningful similarity results.
-
-## 10. Where to read more
+## 9. Where to read more
 
 - [`README.md`](../README.md): setup, commands, query syntax
-- [`DESIGN_NOTES.md`](../DESIGN_NOTES.md): every decision with the alternative considered, the tradeoff and the measurement (26 sections)
-- [`report/report.md`](../report/report.md): the technical report
-- [`DEMO_SCRIPT.md`](../DEMO_SCRIPT.md): demo outline
+- [`DESIGN_NOTES.md`](../DESIGN_NOTES.md): every decision with the alternative considered, the tradeoff and the measurement (28 sections)
+- [`report/report.pdf`](../report/report.pdf): the technical report (source: [`report/report.md`](../report/report.md))
 - [`results/summary.md`](../results/summary.md): the spec's results table and the workload table

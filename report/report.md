@@ -29,7 +29,7 @@ Applications that collect images and audio need two kinds of question answered t
 
 mmdb is a layered engine: a query is parsed, planned, and executed through two families of access methods over one storage layer (Figure 0).
 
-![Figure 0. mmdb architecture.](figures/fig0_architecture.png)
+![Figure 0. mmdb architecture.](../results/figures/fig0_architecture.png)
 
 **Figure 0.** Architecture. Our own code: everything except the two ANN structures (FAISS), media decoding and MFCC computation.
 
@@ -226,7 +226,7 @@ Table 1 summarises the main access methods on the image collection. The figures 
 
 ### 5.1 Traditional index vs full scan
 
-![Figure 1. Latency of index lookup vs full catalog scan against selectivity.](figures/fig1_index_vs_scan.png)
+![Figure 1. Latency of index lookup vs full catalog scan against selectivity.](../results/figures/fig1_index_vs_scan.png)
 
 **Figure 1.** p50 latency with a cold buffer pool, 5 runs per query; both paths return identical rows.
 
@@ -236,13 +236,13 @@ The hash index turns a point lookup from a 2,989-page scan (261 ms) into 2 page 
 
 ### 5.2 Exact vs approximate vector search
 
-![Figure 2. Recall@10 against latency for HNSW and IVF-Flat sweeps on image and audio vectors.](figures/fig2_recall_latency.png)
+![Figure 2. Recall@10 against latency for HNSW and IVF-Flat sweeps on image and audio vectors.](../results/figures/fig2_recall_latency.png)
 
 **Figure 2.** HNSW efSearch 10–256 and IVF nprobe 1–32; 200 queries per point; recall measured against exact search.
 
 At Recall@10 of about 0.99, HNSW compares a query with 2–5% of the collection (421 of 17,252 image vectors) and IVF with 7–25%. The data matters as much as the index. Audio vectors are harder for IVF than image vectors (Recall@10 of 0.94 vs 0.995 at nprobe = 8), because the MFCC space is less clustered and a query's true neighbours fall in more cells. At 17k vectors, exact search already takes only about 1 ms, so ANN saves little absolute time at this size.
 
-![Figure 3. Query latency and build time as the collection grows from 17k to 400k vectors.](figures/fig3_scaling.png)
+![Figure 3. Query latency and build time as the collection grows from 17k to 400k vectors.](../results/figures/fig3_scaling.png)
 
 **Figure 3.** Real image vectors plus synthetic jittered copies; 100 queries per point; HNSW efSearch = 64, IVF nprobe = 8.
 
@@ -269,7 +269,7 @@ Segment indexing costs 4.6× the vectors and storage (3.8 vs 0.8 MB) and 20–65
 
 ### 5.4 Hybrid queries: filter-first vs vector-first
 
-![Figure 4. Hybrid query latency against filter selectivity.](figures/fig4_hybrid.png)
+![Figure 4. Hybrid query latency against filter selectivity.](../results/figures/fig4_hybrid.png)
 
 **Figure 4.** 8 filters × 40 random query images, LIMIT 10. Circles mark the planner's choice; bar labels give vector-first Recall@10.
 

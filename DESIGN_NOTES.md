@@ -1,6 +1,6 @@
-# Design notes: storage layer and data model
+# Design notes: decisions, alternatives and measurements
 
-These notes are working material for the report's System Design section (spec §3, §4, §9, §10, §13). Each decision lists what was chosen, the alternative considered, and the tradeoff. Numbers come from the full ingest (`scripts/stats.py`).
+These notes record every design decision behind mmdb (spec §3–§10, §13): what was chosen, the alternative considered, the tradeoff, and where measured, the result. The report summarises them. Numbers come from the full ingest (`scripts/stats.py`).
 
 ## Dataset (spec §10)
 
