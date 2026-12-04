@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776AB">
+  <img alt="Python 3.10 to 3.13" src="https://img.shields.io/badge/python-3.10%E2%80%933.13-3776AB">
   <img alt="Tests: 83 passing" src="https://img.shields.io/badge/tests-83%20passing-2ea44f">
   <img alt="Number audit: 62 of 62" src="https://img.shields.io/badge/number%20audit-62%2F62-2ea44f">
   <img alt="ANN: FAISS HNSW and IVF" src="https://img.shields.io/badge/ANN-FAISS%20HNSW%20%7C%20IVF-eb6834">
@@ -98,13 +98,13 @@ The datasets (~5 GB) and the built database are not in this repo; each copy is d
 
 ## Getting started
 
-Requires **Python 3.11 or 3.12** (3.10 works after `pip install tomli`), Git, and about 5 GB of free disk.
+Requires **Python 3.10–3.13**, Git, and about 5 GB of free disk. Tested from a fresh clone on macOS and Linux; the same steps work on Windows with the commands noted below.
 
 **1. Install**
 
 ```bash
 git clone https://github.com/kalrich/mmdb-sightline.git && cd mmdb-sightline
-python3 -m venv .venv
+python3 -m venv .venv                  # Windows: py -3.12 -m venv .venv
 source .venv/bin/activate              # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
@@ -229,7 +229,8 @@ For semantic image embeddings, run `pip install torch open_clip_torch`, set `ima
 | Problem | Fix |
 |---|---|
 | `No module named …` | The virtual environment isn't active: `source .venv/bin/activate` |
-| `No module named tomllib` | Python 3.10: `pip install tomli` |
+| `No module named tomllib` | Python 3.10 with an old install: `pip install -r requirements.txt` again |
+| Windows: "running scripts is disabled" when activating | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once in PowerShell |
 | `already has a catalog` | Add `--fresh` to the ingest command |
 | `faiss-cpu` won't install | Use Python 3.11 or 3.12, then recreate `.venv` |
 | pytest errors inside `data/ESC-50` | Run `python -m pytest -q`; `pytest.ini` limits it to `tests/` |

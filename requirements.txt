@@ -6,6 +6,7 @@ soundfile>=0.12
 faiss-cpu>=1.8
 matplotlib>=3.7
 pytest>=8.0
+tomli>=2.0; python_version < "3.11"   # config reader on Python 3.10
 # optional, to build the report PDF:
 # markdown
 # playwright
