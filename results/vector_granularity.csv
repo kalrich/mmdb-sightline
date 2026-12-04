@@ -1,0 +1,5 @@
+method,vectors,vector_MB,p50_ms,p95_ms,candidates,P@10 category,P@10 major
+clip query -> whole-clip vectors,2000,0.83,0.1659,0.2504,2000,0.203,0.399
+clip query -> segment vectors,9167,3.81,0.2041,0.2854,9167,0.179,0.367
+1-s query -> whole-clip vectors,2000,0.83,0.169,0.2599,2000,0.169,0.371
+1-s query -> segment vectors,9167,3.81,0.2791,0.3776,9167,0.17,0.366

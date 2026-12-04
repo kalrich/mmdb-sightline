@@ -1,0 +1,21 @@
+# datasets and built database are local only (~5 GB): see README step 1
+data/
+db/
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# report build intermediate
+report/report.html
+
+# viewer preview snapshots
+.preview/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

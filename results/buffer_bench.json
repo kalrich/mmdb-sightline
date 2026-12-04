@@ -1,0 +1,128 @@
+{
+  "sizes": [
+    16,
+    32,
+    64,
+    96,
+    128,
+    256
+  ],
+  "queries": 40,
+  "gets": 1000,
+  "rows": [
+    {
+      "index_pool_pages": 16,
+      "pool_MB": 0.12,
+      "workload": "vector-first (drone, LIMIT 10)",
+      "index_pages_read": 75.2,
+      "index_disk_reads_cold": 1308.5,
+      "index_disk_reads_warm": 1306.95,
+      "p50_warm_ms": 11.926
+    },
+    {
+      "index_pool_pages": 16,
+      "pool_MB": 0.12,
+      "workload": "1,000 random GETs",
+      "index_pages_read": 1.0,
+      "index_disk_reads_cold": 1.0,
+      "index_disk_reads_warm": 0.83,
+      "p50_warm_ms": 0.048,
+      "warm_hit_ratio": 0.17
+    },
+    {
+      "index_pool_pages": 32,
+      "pool_MB": 0.25,
+      "workload": "vector-first (drone, LIMIT 10)",
+      "index_pages_read": 75.2,
+      "index_disk_reads_cold": 1010.0,
+      "index_disk_reads_warm": 1002.77,
+      "p50_warm_ms": 10.741
+    },
+    {
+      "index_pool_pages": 32,
+      "pool_MB": 0.25,
+      "workload": "1,000 random GETs",
+      "index_pages_read": 1.0,
+      "index_disk_reads_cold": 1.0,
+      "index_disk_reads_warm": 0.63,
+      "p50_warm_ms": 0.043,
+      "warm_hit_ratio": 0.369
+    },
+    {
+      "index_pool_pages": 64,
+      "pool_MB": 0.5,
+      "workload": "vector-first (drone, LIMIT 10)",
+      "index_pages_read": 75.2,
+      "index_disk_reads_cold": 422.5,
+      "index_disk_reads_warm": 386.62,
+      "p50_warm_ms": 10.417
+    },
+    {
+      "index_pool_pages": 64,
+      "pool_MB": 0.5,
+      "workload": "1,000 random GETs",
+      "index_pages_read": 1.0,
+      "index_disk_reads_cold": 1.0,
+      "index_disk_reads_warm": 0.24,
+      "p50_warm_ms": 0.043,
+      "warm_hit_ratio": 0.757
+    },
+    {
+      "index_pool_pages": 96,
+      "pool_MB": 0.75,
+      "workload": "vector-first (drone, LIMIT 10)",
+      "index_pages_read": 75.2,
+      "index_disk_reads_cold": 75.2,
+      "index_disk_reads_warm": 0.0,
+      "p50_warm_ms": 11.274
+    },
+    {
+      "index_pool_pages": 96,
+      "pool_MB": 0.75,
+      "workload": "1,000 random GETs",
+      "index_pages_read": 1.0,
+      "index_disk_reads_cold": 1.0,
+      "index_disk_reads_warm": 0.0,
+      "p50_warm_ms": 0.043,
+      "warm_hit_ratio": 1.0
+    },
+    {
+      "index_pool_pages": 128,
+      "pool_MB": 1.0,
+      "workload": "vector-first (drone, LIMIT 10)",
+      "index_pages_read": 75.2,
+      "index_disk_reads_cold": 75.2,
+      "index_disk_reads_warm": 0.0,
+      "p50_warm_ms": 10.006
+    },
+    {
+      "index_pool_pages": 128,
+      "pool_MB": 1.0,
+      "workload": "1,000 random GETs",
+      "index_pages_read": 1.0,
+      "index_disk_reads_cold": 1.0,
+      "index_disk_reads_warm": 0.0,
+      "p50_warm_ms": 0.042,
+      "warm_hit_ratio": 1.0
+    },
+    {
+      "index_pool_pages": 256,
+      "pool_MB": 2.0,
+      "workload": "vector-first (drone, LIMIT 10)",
+      "index_pages_read": 75.2,
+      "index_disk_reads_cold": 75.2,
+      "index_disk_reads_warm": 0.0,
+      "p50_warm_ms": 9.555
+    },
+    {
+      "index_pool_pages": 256,
+      "pool_MB": 2.0,
+      "workload": "1,000 random GETs",
+      "index_pages_read": 1.0,
+      "index_disk_reads_cold": 1.0,
+      "index_disk_reads_warm": 0.0,
+      "p50_warm_ms": 0.042,
+      "warm_hit_ratio": 1.0
+    }
+  ]
+}

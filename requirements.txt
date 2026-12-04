@@ -1,0 +1,14 @@
+numpy>=1.26
+pandas>=2.0
+pillow>=10.0
+librosa>=0.10
+soundfile>=0.12
+faiss-cpu>=1.8
+matplotlib>=3.7
+pytest>=8.0
+# optional, to build the report PDF:
+# markdown
+# playwright
+# optional, for image = "clip":
+# torch
+# open_clip_torch

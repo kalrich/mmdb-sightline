@@ -1,0 +1,40 @@
+-- Representative queries (run with: python -m mmdb.cli -f demo.mmql)
+-- They follow the order of the demo video (spec §18).
+
+-- 1. Point lookup: hash index on object_id, 2 page reads
+GET 513
+FIND OBJECT WHERE object_id = 513
+
+-- 2. Structured metadata queries
+FIND IMAGE WHERE camera = 'drone' AND capture_time >= '2026-01-01' LIMIT 20
+FIND IMAGE WHERE capture_time BETWEEN '2025-06-03' AND '2025-06-04' LIMIT 20
+FIND IMAGE WHERE tags CONTAINS 'vehicle' AND scene = 'CITY' LIMIT 10
+FIND AUDIO WHERE duration < 30 LIMIT 10
+-- same query, forced full scan vs index: compare pages and time
+FIND IMAGE WHERE source_video = 'river3' USING SCAN
+FIND IMAGE WHERE source_video = 'river3' USING INDEX
+
+-- 3. Exact similarity search
+FIND IMAGE SIMILAR TO 'images/beach/beach73.png' USING EXACT LIMIT 10
+
+-- 4. ANN similarity search (same query; compare vectors compared and time)
+FIND IMAGE SIMILAR TO 'images/beach/beach73.png' USING HNSW LIMIT 10
+FIND IMAGE SIMILAR TO 'images/beach/beach73.png' USING IVF LIMIT 10
+
+-- Audio: an ESC-50 WAV file, by whole clip and by 1-second segment
+FIND AUDIO SIMILAR TO 'audio/1-100032-A-0.wav' LIMIT 5
+FIND AUDIO WHERE category = 'dog' SIMILAR TO 'audio/1-100032-A-0.wav' BY SEGMENT LIMIT 5
+-- cross-modal: audio that sounds like the soundtrack of image 513
+FIND AUDIO SIMILAR TO 513 LIMIT 5
+
+-- 5. Hybrid queries: the planner picks filter-first or vector-first
+EXPLAIN FIND IMAGE WHERE source_video = 'river3' SIMILAR TO 513 LIMIT 10
+EXPLAIN FIND IMAGE WHERE camera = 'drone' SIMILAR TO 8243 LIMIT 10
+-- forcing both strategies on the same query (8243, a Venice drone frame: vector-first wins in 1 round)
+FIND IMAGE WHERE camera = 'drone' SIMILAR TO 8243 USING FILTER_FIRST LIMIT 10
+FIND IMAGE WHERE camera = 'drone' SIMILAR TO 8243 USING VECTOR_FIRST LIMIT 10
+-- the planner's blind spot: 513's neighbours are its own (non-drone) beach video, so vector-first needs 2 rounds
+FIND IMAGE WHERE camera = 'drone' SIMILAR TO 513 USING FILTER_FIRST LIMIT 10
+FIND IMAGE WHERE camera = 'drone' SIMILAR TO 513 USING VECTOR_FIRST LIMIT 10
+-- spec example (timestamp is an alias of capture_time)
+FIND AUDIO WHERE speaker = 'unknown' AND timestamp >= '2026-01-01' SIMILAR TO 'audio/1-100032-A-0.wav' LIMIT 5

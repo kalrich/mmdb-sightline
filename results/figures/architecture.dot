@@ -1,0 +1,35 @@
+// mmdb architecture. Render: dot -Tpng -Gdpi=200 architecture.dot -o fig0_architecture.png
+digraph mmdb {
+  rankdir=TB; nodesep=0.35; ranksep=0.32; bgcolor="#fcfcfb";
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#52514e",
+        fillcolor="#ffffff", fontcolor="#0b0b0b", penwidth=1.2, margin="0.18,0.07"];
+  edge [color="#52514e", arrowsize=0.7, penwidth=1.1, fontname="Helvetica", fontsize=9, fontcolor="#52514e"];
+
+  q      [label="Query text  (FIND … WHERE … SIMILAR TO … LIMIT k  |  GET id)", shape=box, style="filled", fillcolor="#0b0b0b", fontcolor="#ffffff", color="#0b0b0b"];
+  parser [label="Parser\nhand-written recursive descent → AST"];
+  plan   [label="Planner\nstatistics (MCV, histograms) + calibrated cost model\nfull scan · index lookup · index ∩ · exact · ANN · filter-first · vector-first", fillcolor="#eaf2fc", color="#2a78d6"];
+  exec   [label="Executor\nresidual filter · vector-first retry · segment → clip collapse · metrics"];
+
+  subgraph cluster_access {
+    label="Access methods"; labeljust="l"; fontname="Helvetica"; fontsize=10; fontcolor="#52514e"; color="#d6d5d0"; style="rounded";
+    btree [label="B+ tree (own)\ncapture_time, duration"];
+    hash  [label="Hash + tag index (own)\nobject_id, camera, scene,\nsource_video, category, tags"];
+    exact [label="Exact vector scan\n(matrix · query)"];
+    ann   [label="ANN (FAISS)\nHNSW · IVF-Flat"];
+  }
+
+  subgraph cluster_storage {
+    label="Storage layer"; labeljust="l"; fontname="Helvetica"; fontsize=10; fontcolor="#52514e"; color="#d6d5d0"; style="rounded";
+    pool    [label="LRU buffer pools (8 KB pages)\npage-access + disk-read counters"];
+    catalog [label="Catalog heap file\nslotted pages, JSON records,\ninline MFCC for 1-s clips"];
+    vectors [label="Vector files\nfloat32 matrices: image, audio,\naudio_seg + live flags"];
+    media   [label="Media files on disk\nPNG frames, WAV clips\n(referenced by location)"];
+  }
+
+  q -> parser -> plan -> exec;
+  exec -> btree; exec -> hash; exec -> exact; exec -> ann;
+  btree -> pool [label=" RIDs"]; hash -> pool [label=" RIDs"];
+  pool -> catalog;
+  exact -> vectors; ann -> vectors [label=" rows → object ids"];
+  catalog -> media [style=dashed, label=" only when the\n payload is requested"];
+}

@@ -1,0 +1,13 @@
+index_pool_pages,pool_MB,workload,index_pages_read,index_disk_reads_cold,index_disk_reads_warm,p50_warm_ms,warm_hit_ratio
+16,0.12,"vector-first (drone, LIMIT 10)",75.2,1308.5,1306.95,11.926,
+16,0.12,"1,000 random GETs",1.0,1.0,0.83,0.048,0.17
+32,0.25,"vector-first (drone, LIMIT 10)",75.2,1010.0,1002.77,10.741,
+32,0.25,"1,000 random GETs",1.0,1.0,0.63,0.043,0.369
+64,0.5,"vector-first (drone, LIMIT 10)",75.2,422.5,386.62,10.417,
+64,0.5,"1,000 random GETs",1.0,1.0,0.24,0.043,0.757
+96,0.75,"vector-first (drone, LIMIT 10)",75.2,75.2,0.0,11.274,
+96,0.75,"1,000 random GETs",1.0,1.0,0.0,0.043,1.0
+128,1.0,"vector-first (drone, LIMIT 10)",75.2,75.2,0.0,10.006,
+128,1.0,"1,000 random GETs",1.0,1.0,0.0,0.042,1.0
+256,2.0,"vector-first (drone, LIMIT 10)",75.2,75.2,0.0,9.555,
+256,2.0,"1,000 random GETs",1.0,1.0,0.0,0.042,1.0

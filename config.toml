@@ -1,0 +1,100 @@
+# Sample configuration for mmdb. Relative paths are relative to this file.
+
+[db]
+path = "db"                 # catalog heap file, vector files, (later) index files
+page_size = 8192            # informational; fixed in mmdb/storage/pages.py
+buffer_pages = 256          # buffer pool capacity in pages (256 x 8 KB = 2 MB)
+
+[media_roots]
+# Where the raw datasets live. Catalog locations are "<root>:<relative path>".
+scene = "data/Scene-Classification-Images-and-Audio"   # git clone of jordan-bird/Scene-Classification-Images-and-Audio
+esc50 = "data/ESC-50"                                  # git clone of karolpiczak/ESC-50
+
+[embedding]
+image = "handcrafted"       # "handcrafted" (no download, 256-d) or "clip" (512-d, needs torch + open_clip)
+audio_segment_sec = 1.0     # ESC-50 clips are split into fixed segments of this length
+
+[synthetic]
+seed = 513                  # makes the synthetic metadata (camera, capture_time, ...) reproducible
+
+# ---- ANN indexes (built by scripts/build_ann.py) -----------------------------
+# HNSW: M links per node, efConstruction build beam; efSearch = default query beam.
+# IVF:  nlist k-means cells (blank = sqrt(N)); nprobe = default cells scanned per query.
+[ann.hnsw]
+M = 16
+efConstruction = 200
+efSearch = 64
+
+[ann.ivf]
+nprobe = 8
+
+[ann]
+collections = ["image", "audio", "audio_seg"]
+
+# ---- Traditional indexes (built by scripts/build_indexes.py) ----------------
+# kind = "btree" for range predicates (needs key = time | int | float)
+# kind = "hash"  for equality; multi = true indexes each element of a list (tags)
+
+[[indexes]]
+name = "pk_object_id"
+attr = "object_id"
+kind = "hash"
+key = "int"
+
+[[indexes]]
+name = "bt_capture_time"
+attr = "capture_time"
+kind = "btree"
+key = "time"
+fill = 0.9
+
+[[indexes]]
+name = "bt_duration"
+attr = "duration"
+kind = "btree"
+key = "float"
+fill = 0.9
+
+[[indexes]]
+name = "hx_camera"
+attr = "camera"
+kind = "hash"
+key = "str"
+
+[[indexes]]
+name = "hx_scene"
+attr = "scene"
+kind = "hash"
+key = "str"
+
+[[indexes]]
+name = "hx_source_video"
+attr = "source_video"
+kind = "hash"
+key = "str"
+
+[[indexes]]
+name = "hx_category"
+attr = "category"
+kind = "hash"
+key = "str"
+
+[[indexes]]
+name = "tag_tags"
+attr = "tags"
+kind = "hash"
+key = "str"
+multi = true
+
+# ---- Planner cost model (ms per operation) ----------------------------------
+# Calibrated from our own benchmarks; see DESIGN_NOTES.md §24.
+[planner]
+c_scan_rec_ms = 0.0073      # full scan: 268 ms / 36,504 records       (results/index_bench.csv, "capture_time all", scan)
+c_fetch_rec_ms = 0.0080     # fetch by RID: 293 ms / 36,504 records    (same row, index path)
+c_rid_ms = 0.0005           # one RID out of an index
+c_get_ms = 0.04             # point lookup through pk_object_id        (index_bench point lookups)
+c_dot_ms = 0.00005          # one 256-d similarity: ~0.9 ms / 17,252   (vector_configs, exact scan)
+c_ann_base_ms = 0.10        # one HNSW search                          (vector_configs, HNSW)
+c_ann_per_k_ms = 0.002      # + per requested neighbour
+ann_min_rows = 5000         # smaller collections always use an exact scan
+vf_oversample = 1.5         # vector-first asks for 1.5 x k / selectivity neighbours

@@ -1,0 +1,29 @@
+{
+  "k": 10,
+  "queries": 200,
+  "efSearch": 64,
+  "rows": [
+    {
+      "mode": "all images",
+      "queries": 200,
+      "same_video_share_top10": 0.938,
+      "P@10_same_scene_exact": 0.959,
+      "hnsw_recall@10": 1.0,
+      "hnsw_min_recall": 1.0,
+      "hnsw_vectors_compared": 426,
+      "hnsw_p50_ms": 0.171,
+      "excluded_rows_avg": 1
+    },
+    {
+      "mode": "excluding the query's video",
+      "queries": 200,
+      "same_video_share_top10": 0.0,
+      "P@10_same_scene_exact": 0.367,
+      "hnsw_recall@10": 0.998,
+      "hnsw_min_recall": 0.8,
+      "hnsw_vectors_compared": 2045,
+      "hnsw_p50_ms": 1.051,
+      "excluded_rows_avg": 608
+    }
+  ]
+}

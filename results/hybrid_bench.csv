@@ -1,0 +1,25 @@
+filter,selectivity,matching_images,strategy,plan,p50_ms,p95_ms,recall@10,min_recall,vectors_compared,records_examined,vf_rounds,est_selectivity,planner_picked_faster
+source_video = 'river3',0.00313,54,filter-first,HYBRID FILTER-FIRST (index lookup),1.408,2.209,1.0,1.0,54,108,1.0,0.00313,
+source_video = 'river3',0.00313,54,vector-first,HYBRID VECTOR-FIRST (hnsw),577.944,673.881,1.0,1.0,23895,15381,1.85,0.00313,
+source_video = 'river3',0.00313,54,planner,HYBRID FILTER-FIRST (index lookup),1.534,2.343,1.0,1.0,54,108,1.0,0.00313,True
+tags CONTAINS 'animal',0.02429,419,filter-first,HYBRID FILTER-FIRST (index lookup),10.255,16.352,1.0,1.0,419,838,1.0,0.02429,
+tags CONTAINS 'animal',0.02429,419,vector-first,HYBRID VECTOR-FIRST (hnsw),69.436,101.316,1.0,1.0,6072,1869,1.6,0.02429,
+tags CONTAINS 'animal',0.02429,419,planner,HYBRID FILTER-FIRST (index lookup),10.018,16.845,1.0,1.0,419,838,1.0,0.02429,True
+source_video = 'beach4',0.04869,840,filter-first,HYBRID FILTER-FIRST (index lookup),15.661,20.966,1.0,1.0,840,1680,1.0,0.04869,
+source_video = 'beach4',0.04869,840,vector-first,HYBRID VECTOR-FIRST (hnsw),153.411,634.754,1.0,1.0,16353,7017,3.0,0.04869,
+source_video = 'beach4',0.04869,840,planner,HYBRID VECTOR-FIRST (hnsw),153.659,644.492,1.0,1.0,16353,7017,3.0,0.04869,False
+capture_time BETWEEN '2025-01-01' AND '2025-03-31',0.03826,660,filter-first,HYBRID FILTER-FIRST (index lookup),14.855,20.646,1.0,1.0,660,1516,1.0,0.03631,
+capture_time BETWEEN '2025-01-01' AND '2025-03-31',0.03826,660,vector-first,HYBRID VECTOR-FIRST (hnsw),56.106,248.263,1.0,1.0,10492,3705,2.3,0.03631,
+capture_time BETWEEN '2025-01-01' AND '2025-03-31',0.03826,660,planner,HYBRID FILTER-FIRST (index lookup),14.802,16.514,1.0,1.0,660,1516,1.0,0.03631,True
+camera = 'drone',0.13564,2340,filter-first,HYBRID FILTER-FIRST (index lookup),26.454,29.137,1.0,1.0,2340,2340,1.0,0.13564,
+camera = 'drone',0.13564,2340,vector-first,HYBRID VECTOR-FIRST (hnsw),12.012,219.501,1.0,1.0,4878,1617,2.15,0.13564,
+camera = 'drone',0.13564,2340,planner,HYBRID VECTOR-FIRST (hnsw),12.057,219.996,1.0,1.0,4878,1617,2.15,0.13564,True
+scene = 'CLASSROOM',0.15958,2753,filter-first,HYBRID FILTER-FIRST (index lookup),54.974,81.319,1.0,1.0,2753,5506,1.0,0.15958,
+scene = 'CLASSROOM',0.15958,2753,vector-first,HYBRID VECTOR-FIRST (hnsw),43.461,211.527,0.99,0.8,7607,2512,2.67,0.15958,
+scene = 'CLASSROOM',0.15958,2753,planner,HYBRID VECTOR-FIRST (hnsw),44.914,203.942,0.99,0.8,7607,2512,2.67,0.15958,True
+environment = 'indoor',0.36465,6291,filter-first,HYBRID FILTER-FIRST (full scan),297.679,349.012,1.0,1.0,6291,36504,1.0,0.36465,
+environment = 'indoor',0.36465,6291,vector-first,HYBRID VECTOR-FIRST (hnsw),5.364,90.563,0.995,0.9,3603,1059,2.33,0.36465,
+environment = 'indoor',0.36465,6291,planner,HYBRID VECTOR-FIRST (hnsw),5.641,81.992,0.995,0.9,3603,1059,2.33,0.36465,True
+tags CONTAINS 'outdoor',0.63535,10961,filter-first,HYBRID FILTER-FIRST (full scan),313.847,375.863,1.0,1.0,10961,36504,1.0,0.63535,
+tags CONTAINS 'outdoor',0.63535,10961,vector-first,HYBRID VECTOR-FIRST (hnsw),1.465,45.565,0.9975,0.9,1874,340,1.88,0.63535,
+tags CONTAINS 'outdoor',0.63535,10961,planner,HYBRID VECTOR-FIRST (hnsw),1.328,55.974,0.9975,0.9,1874,340,1.88,0.63535,True

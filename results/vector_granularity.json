@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "queries": 300,
+    "k": 10,
+    "chance_category": 0.02,
+    "chance_major": 0.2
+  },
+  "rows": [
+    {
+      "method": "clip query -> whole-clip vectors",
+      "vectors": 2000,
+      "vector_MB": 0.83,
+      "p50_ms": 0.1659,
+      "p95_ms": 0.2504,
+      "candidates": 2000,
+      "P@10 category": 0.203,
+      "P@10 major": 0.399
+    },
+    {
+      "method": "clip query -> segment vectors",
+      "vectors": 9167,
+      "vector_MB": 3.81,
+      "p50_ms": 0.2041,
+      "p95_ms": 0.2854,
+      "candidates": 9167,
+      "P@10 category": 0.179,
+      "P@10 major": 0.367
+    },
+    {
+      "method": "1-s query -> whole-clip vectors",
+      "vectors": 2000,
+      "vector_MB": 0.83,
+      "p50_ms": 0.169,
+      "p95_ms": 0.2599,
+      "candidates": 2000,
+      "P@10 category": 0.169,
+      "P@10 major": 0.371
+    },
+    {
+      "method": "1-s query -> segment vectors",
+      "vectors": 9167,
+      "vector_MB": 3.81,
+      "p50_ms": 0.2791,
+      "p95_ms": 0.3776,
+      "candidates": 9167,
+      "P@10 category": 0.17,
+      "P@10 major": 0.366
+    }
+  ]
+}

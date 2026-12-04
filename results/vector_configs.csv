@@ -1,0 +1,27 @@
+collection,method,params,p50_ms,p95_ms,recall@10,min_recall,candidates,index_MB,build_s
+image,exact scan,-,1.0262,1.1645,1.0,1.0,17252,17.67,0.0
+image,HNSW,"M=16, efConstruction=200; efSearch=10",0.0771,0.1239,0.9865,0.6,162,20.15,2.738
+image,HNSW,"M=16, efConstruction=200; efSearch=16",0.0753,0.1311,0.992,0.6,190,20.15,2.738
+image,HNSW,"M=16, efConstruction=200; efSearch=32",0.0898,0.1355,0.9995,0.9,273,20.15,2.738
+image,HNSW,"M=16, efConstruction=200; efSearch=64",0.1167,0.1889,0.9995,0.9,421,20.15,2.738
+image,HNSW,"M=16, efConstruction=200; efSearch=128",0.1616,0.2423,1.0,1.0,667,20.15,2.738
+image,HNSW,"M=16, efConstruction=200; efSearch=256",0.2421,0.3524,1.0,1.0,1095,20.15,2.738
+image,IVF-Flat,nlist=131; nprobe=1,0.0655,0.1125,0.851,0.0,181,17.94,0.189
+image,IVF-Flat,nlist=131; nprobe=2,0.0794,0.1314,0.9355,0.1,350,17.94,0.189
+image,IVF-Flat,nlist=131; nprobe=4,0.1017,0.16,0.9745,0.2,680,17.94,0.189
+image,IVF-Flat,nlist=131; nprobe=8,0.1485,0.2861,0.9945,0.8,1353,17.94,0.189
+image,IVF-Flat,nlist=131; nprobe=16,0.2058,0.2683,1.0,1.0,2693,17.94,0.189
+image,IVF-Flat,nlist=131; nprobe=32,0.3126,0.3958,1.0,1.0,5281,17.94,0.189
+audio,exact scan,-,0.3456,0.4929,1.0,1.0,19252,8.01,0.0
+audio,HNSW,"M=16, efConstruction=200; efSearch=10",0.077,0.1265,0.9255,0.3,288,10.79,3.104
+audio,HNSW,"M=16, efConstruction=200; efSearch=16",0.0793,0.1277,0.9495,0.5,357,10.79,3.104
+audio,HNSW,"M=16, efConstruction=200; efSearch=32",0.0961,0.1417,0.9805,0.5,548,10.79,3.104
+audio,HNSW,"M=16, efConstruction=200; efSearch=64",0.15,0.2381,0.991,0.5,859,10.79,3.104
+audio,HNSW,"M=16, efConstruction=200; efSearch=128",0.1909,0.2726,0.995,0.5,1345,10.79,3.104
+audio,HNSW,"M=16, efConstruction=200; efSearch=256",0.3102,0.4304,0.996,0.5,2106,10.79,3.104
+audio,IVF-Flat,nlist=138; nprobe=1,0.062,0.1101,0.521,0.0,173,8.22,0.104
+audio,IVF-Flat,nlist=138; nprobe=2,0.0676,0.1081,0.7255,0.0,342,8.22,0.104
+audio,IVF-Flat,nlist=138; nprobe=4,0.0768,0.1195,0.8695,0.0,672,8.22,0.104
+audio,IVF-Flat,nlist=138; nprobe=8,0.0915,0.1413,0.937,0.2,1268,8.22,0.104
+audio,IVF-Flat,nlist=138; nprobe=16,0.1232,0.2083,0.9765,0.4,2441,8.22,0.104
+audio,IVF-Flat,nlist=138; nprobe=32,0.1713,0.2484,0.988,0.5,4675,8.22,0.104
