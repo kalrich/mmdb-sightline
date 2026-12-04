@@ -14,6 +14,7 @@
 </p>
 
 <p align="center">
+  <a href="https://drive.google.com/drive/folders/1jL_Wn_MSc68rcO5tcr4JHGxL6psD6AWZ?usp=sharing"><b>Demo videos</b></a> ·
   <a href="report/report.md"><b>Report</b></a> ·
   <a href="docs/OVERVIEW.md"><b>Overview</b></a> ·
   <a href="DESIGN_NOTES.md"><b>Design notes</b></a> ·
@@ -28,6 +29,8 @@
 db> FIND IMAGE WHERE camera = 'drone' SIMILAR TO 8243 LIMIT 12
 -- vector-first (HNSW): ~5.7 ms estimated vs ~20 ms for filter-first, 1 round
 ```
+
+> **Demo video:** [watch the recorded walkthrough on Google Drive](https://drive.google.com/drive/folders/1jL_Wn_MSc68rcO5tcr4JHGxL6psD6AWZ?usp=sharing): Kalin Richardson and Vanessa Sullivan show the catalog, a point lookup, index vs full scan, exact vs approximate search, audio search, and filter-first vs vector-first hybrid queries in Sightline.
 
 ## Sightline: visual query explorer for the mmdb engine
 
